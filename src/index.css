@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #F6F1E9;
+  --color-kraft: #D8C3A5;
+  --color-dusty-blue: #4A6B82;
+  --color-powder-blue: #A8C3D4;
+  --color-espresso: #4E3629;
+
+  --font-handwriting: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Pola kertas dot-grid halus */
+.bg-journal-dots {
+  background-color: #F6F1E9;
+  background-image: radial-gradient(#D8C3A5 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* Efek garis buku tulis untuk halaman surat */
+.bg-lined-paper {
+  background-color: #FBF9F5;
+  background-image: linear-gradient(to bottom, transparent 31px, #A8C3D4 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
