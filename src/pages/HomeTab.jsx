@@ -43,10 +43,10 @@ export default function HomeTab({ isPlaying, onToggleMusic }) {
 
           <div className="flex flex-col min-w-0">
             <h1 className="font-handwriting text-3xl font-bold text-espresso leading-tight">
-              Happy Birthday, {recipientName}! ✨
+              Happy Birthday, Sayang ✨
             </h1>
             <p className="font-sans text-xs text-espresso/75 mt-0.5">
-              Volume {age} Archive • Curated with love
+              Volume {age} Archive •  Curated with love
             </p>
           </div>
         </div>
