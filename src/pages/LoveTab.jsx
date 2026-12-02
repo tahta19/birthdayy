@@ -1,19 +1,36 @@
 import { useState } from 'react';
-import { Paperclip, Ticket, CheckSquare, Square, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  Paperclip,
+  Ticket,
+  Circle,
+  CheckCircle2,
+  CheckSquare,
+  Square,
+  Send,
+  Sparkles,
+} from 'lucide-react';
 import { scrapbookData } from '../data/scrapbookData';
 
 export default function LoveTab() {
-  const { profile, mealOptions } = scrapbookData;
+  const { profile, mealOptions, timeOptions } = scrapbookData;
 
-  const [selectedMeals, setSelectedMeals] = useState([]);
-  const [preferredDay, setPreferredDay] = useState('');
+  // Single-select untuk menu makanan (string)
+  const [selectedMeal, setSelectedMeal] = useState('');
+  // Multi-select untuk waktu jalan (array)
+  const [selectedTimes, setSelectedTimes] = useState([]);
   const [customNote, setCustomNote] = useState('');
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'claimed' | 'error'
 
-  // Toggle centang pilihan makanan
-  const toggleMeal = (label) => {
+  // Pilih salah satu menu makanan
+  const selectMeal = (label) => {
     if (status === 'claimed') return;
-    setSelectedMeals((prev) =>
+    setSelectedMeal(label);
+  };
+
+  // Toggle centang pilihan waktu (bisa pilih satu atau lebih)
+  const toggleTime = (label) => {
+    if (status === 'claimed') return;
+    setSelectedTimes((prev) =>
       prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]
     );
   };
@@ -21,8 +38,12 @@ export default function LoveTab() {
   // Kirim hasil pilihan voucher langsung ke tahtakarismaa@gmail.com
   const handleClaimVoucher = async (e) => {
     e.preventDefault();
-    if (selectedMeals.length === 0) {
-      alert('Pilih minimal satu menu makanan dulu ya! 😊');
+    if (!selectedMeal) {
+      alert('Pilih salah satu menu makanan dulu ya sayang! 😊');
+      return;
+    }
+    if (selectedTimes.length === 0) {
+      alert('Pilih minimal satu opsi waktu dulu ya! 🗓️');
       return;
     }
 
@@ -38,8 +59,8 @@ export default function LoveTab() {
         body: JSON.stringify({
           _subject: `🎂 Birthday Meal Voucher Claimed by ${profile.fullName}!`,
           Nama: profile.fullName,
-          Menu_Yang_Dipilih: selectedMeals.join(', '),
-          Hari_Atau_Waktu_Diinginkan: preferredDay || 'Kapan saja bebas',
+          Menu_Yang_Dipilih: selectedMeal,
+          Waktu_Yang_Dipilih: selectedTimes.join(', '),
           Catatan_Tambahan: customNote || '-',
         }),
       });
@@ -122,7 +143,7 @@ export default function LoveTab() {
                 Birthday Meal Voucher
               </h2>
               <p className="text-[11px] text-espresso/70 mt-0.5">
-                Centang menu yang kamu mau, traktiran spesial! 🍽️
+                Pilih traktiran spesial ulang tahunmu! 🍽️
               </p>
             </div>
           </div>
@@ -134,28 +155,60 @@ export default function LoveTab() {
 
         {/* Form Pilihan Voucher */}
         <form onSubmit={handleClaimVoucher} className="mt-4 space-y-4">
-          {/* Daftar Checkbox Opsi Makanan */}
+          {/* 1. Pilihan Menu (Single Select / Radio) */}
           <div className="space-y-2">
             <label className="block text-xs font-bold text-espresso uppercase tracking-wider">
-              Pilih Menu (Boleh lebih dari satu):
+              Pilih Menu (Pilih salah satu):
             </label>
             <div className="space-y-2">
               {mealOptions.map((option) => {
-                const isChecked = selectedMeals.includes(option.label);
+                const isSelected = selectedMeal === option.label;
                 return (
                   <button
                     type="button"
                     key={option.id}
-                    onClick={() => toggleMeal(option.label)}
+                    onClick={() => selectMeal(option.label)}
                     disabled={status === 'claimed'}
                     className={`w-full text-left px-3 py-2.5 rounded-lg border text-xs font-medium flex items-center gap-2.5 transition-all cursor-pointer ${
-                      isChecked
+                      isSelected
                         ? 'bg-powder-blue/35 border-dusty-blue text-espresso font-semibold shadow-2xs'
                         : 'bg-parchment/60 border-kraft/80 text-espresso/80 hover:bg-parchment'
                     }`}
                   >
+                    {isSelected ? (
+                      <CheckCircle2 className="w-4 h-4 text-dusty-blue shrink-0" />
+                    ) : (
+                      <Circle className="w-4 h-4 text-espresso/40 shrink-0" />
+                    )}
+                    <span>{option.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 2. Pilihan Waktu (Multi Select / Checkbox) */}
+          <div className="space-y-2">
+            <label className="block text-xs font-bold text-espresso uppercase tracking-wider">
+              Waktu (Bisa pilih salah satu atau lebih):
+            </label>
+            <div className="space-y-2">
+              {timeOptions.map((option) => {
+                const isChecked = selectedTimes.includes(option.label);
+                return (
+                  <button
+                    type="button"
+                    key={option.id}
+                    onClick={() => toggleTime(option.label)}
+                    disabled={status === 'claimed'}
+                    className={`w-full text-left px-3 py-2.5 rounded-lg border text-xs font-medium flex items-center gap-2.5 transition-all cursor-pointer ${
+                      isChecked
+                        ? 'bg-kraft/45 border-espresso/50 text-espresso font-semibold shadow-2xs'
+                        : 'bg-parchment/60 border-kraft/80 text-espresso/80 hover:bg-parchment'
+                    }`}
+                  >
                     {isChecked ? (
-                      <CheckSquare className="w-4 h-4 text-dusty-blue shrink-0" />
+                      <CheckSquare className="w-4 h-4 text-espresso shrink-0" />
                     ) : (
                       <Square className="w-4 h-4 text-espresso/40 shrink-0" />
                     )}
@@ -166,22 +219,7 @@ export default function LoveTab() {
             </div>
           </div>
 
-          {/* Input Hari / Tanggal */}
-          <div>
-            <label className="block text-xs font-bold text-espresso uppercase tracking-wider mb-1">
-              Kapan mau kita jalan?
-            </label>
-            <input
-              type="text"
-              value={preferredDay}
-              onChange={(e) => setPreferredDay(e.target.value)}
-              disabled={status === 'claimed'}
-              placeholder="Contoh: Malam Minggu ini / Tanggal 5 nanti"
-              className="w-full px-3 py-2 rounded-lg bg-parchment border border-kraft text-xs text-espresso placeholder:text-espresso/40 focus:outline-none focus:border-dusty-blue"
-            />
-          </div>
-
-          {/* Input Catatan / Request Tempat */}
+          {/* 3. Input Catatan / Request Tempat */}
           <div>
             <label className="block text-xs font-bold text-espresso uppercase tracking-wider mb-1">
               Request Tempat / Catatan Khusus:

@@ -4,7 +4,6 @@ import { scrapbookData } from '../data/scrapbookData';
 
 export default function MemoryTab() {
   const { memories } = scrapbookData;
-  // Menyimpan ID kartu yang sedang dibalik
   const [flippedCards, setFlippedCards] = useState({});
 
   const toggleFlip = (id) => {
@@ -33,7 +32,6 @@ export default function MemoryTab() {
           </p>
         </div>
 
-        {/* Stempel Pos Bulat */}
         <div className="w-12 h-12 rounded-full border-2 border-dashed border-dusty-blue/50 flex flex-col items-center justify-center -rotate-12 text-dusty-blue shrink-0">
           <Sparkles className="w-3.5 h-3.5" />
           <span className="text-[8px] font-bold uppercase tracking-tighter mt-0.5">
@@ -67,7 +65,6 @@ export default function MemoryTab() {
                       alt={item.caption}
                       className="w-full h-full object-cover"
                     />
-                    {/* Badge Petunjuk Flip */}
                     <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-espresso/70 text-parchment text-[10px] flex items-center gap-1 backdrop-blur-xs">
                       <RotateCw className="w-2.5 h-2.5" />
                       <span>Flip</span>
@@ -75,27 +72,22 @@ export default function MemoryTab() {
                   </div>
 
                   {/* Area Caption Bawah Polaroid */}
-                  <div className="pt-3 px-1">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-bold tracking-widest text-dusty-blue uppercase">
-                        {item.date}
-                      </span>
-                      <span className="text-[10px] text-espresso/40 font-mono">
-                        #{String(item.id).padStart(2, '0')}
-                      </span>
-                    </div>
+                  <div className="pt-3 px-1 flex items-start justify-between gap-2">
                     <p className="font-handwriting text-xl text-espresso leading-snug">
                       {item.caption}
                     </p>
+                    <span className="text-[10px] text-espresso/40 font-mono shrink-0 mt-1">
+                      #{String(item.id).padStart(2, '0')}
+                    </span>
                   </div>
                 </div>
               ) : (
-                /* SISI BELAKANG: Catatan Cerita (Nuansa Powder Blue) */
+                /* SISI BELAKANG: Catatan Cerita */
                 <div className="rounded-lg bg-powder-blue/35 border-2 border-dusty-blue/40 p-5 min-h-[260px] shadow-md flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between border-b border-dusty-blue/20 pb-2 mb-3">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-dusty-blue">
-                        Behind The Photo • {item.date}
+                        Behind The Photo
                       </span>
                       <RotateCw className="w-3.5 h-3.5 text-dusty-blue" />
                     </div>

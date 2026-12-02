@@ -46,30 +46,13 @@ export default function HomeTab({ isPlaying, onToggleMusic }) {
               Happy Birthday, Sayang ✨
             </h1>
             <p className="font-sans text-xs text-espresso/75 mt-0.5">
-              Volume {age} Archive •  Curated with love
+              3 Desember memang hari spesialmu, tapi buat aku tiap hari spesial kalo sama kamu hihihihiih
             </p>
           </div>
         </div>
 
         {/* Tombol Play Lagu & Badge Tahun */}
-        <div className="mt-4 pt-2 border-t border-espresso/10 flex items-center justify-between gap-2 flex-wrap">
-          <button
-            onClick={onToggleMusic}
-            className={`h-8 px-3.5 rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer ${
-              isPlaying
-                ? 'bg-espresso text-parchment'
-                : 'bg-dusty-blue text-parchment hover:bg-dusty-blue/90'
-            }`}
-          >
-            {isPlaying ? <PauseCircle className="w-4 h-4" /> : <PlayCircle className="w-4 h-4" />}
-            <span>{isPlaying ? 'Pause Song' : 'Play Birthday Song'}</span>
-          </button>
-
-          <div className="flex items-center gap-1 px-2.5 py-1 bg-parchment/80 text-espresso/80 rounded-full text-[11px] font-medium border border-kraft/60">
-            <Sparkles className="w-3 h-3 text-dusty-blue" />
-            <span>{sinceYear}</span>
-          </div>
-        </div>
+        
       </section>
 
       {/* 2. MILESTONE COUNTER CHIPS */}
@@ -122,44 +105,6 @@ export default function HomeTab({ isPlaying, onToggleMusic }) {
               <span className="text-[7px] font-bold uppercase tracking-tighter text-espresso mt-0.5">
                 AFFIXED
               </span>
-            </div>
-          </div>
-
-          {/* Inline Voice Note (Opsional - jika punya file voice note taruh di public/audio/voicenote.mp3) */}
-          <div className="mt-5 rounded-lg bg-parchment border border-kraft/70 p-2.5 flex items-center gap-3">
-            <audio
-              ref={voiceRef}
-              src="/audio/voicenote.mp3"
-              onEnded={() => setIsVoicePlaying(false)}
-            />
-            <button
-              onClick={toggleVoiceNote}
-              aria-label="Play Voice Note"
-              className="w-8 h-8 rounded-full bg-dusty-blue flex items-center justify-center text-parchment shrink-0 active:scale-95 transition-transform cursor-pointer"
-            >
-              {isVoicePlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
-            </button>
-            <div className="flex flex-col flex-1 min-w-0">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-espresso truncate">
-                  A Little Voice Note For You
-                </span>
-                <span className="text-[10px] text-espresso/60">
-                  {isVoicePlaying ? 'Playing...' : 'Tap to listen'}
-                </span>
-              </div>
-              {/* Bar Visualizer Statis */}
-              <div className="flex items-center gap-0.5 h-3 mt-1">
-                {[2, 3, 1.5, 3.5, 2, 1, 3, 2.5, 1.5, 3, 2, 1.5, 2.5, 1].map((h, i) => (
-                  <span
-                    key={i}
-                    style={{ height: `${h * 3}px` }}
-                    className={`w-1 rounded-full transition-colors ${
-                      isVoicePlaying ? 'bg-dusty-blue' : 'bg-dusty-blue/40'
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           </div>
         </div>
