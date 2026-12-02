@@ -28,7 +28,8 @@ export default function MemoryTab() {
             Our Little Album
           </h1>
           <p className="text-xs text-espresso/75 mt-1">
-            Tap setiap foto untuk melihat cerita di baliknya ✨
+            Tap setiap foto untuk melihat cerita di baliknya!
+  
           </p>
         </div>
 

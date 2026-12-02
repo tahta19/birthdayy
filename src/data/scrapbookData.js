@@ -5,6 +5,7 @@ import photoboothImg from '../assets/photobooth-1.jpg';
 import sungaiImg from '../assets/sungai.jpg';
 import pensi2024Img from '../assets/pensi2024.jpg';
 import diksiImg from '../assets/diksi.jpg';
+import lingsImg from '../assets/lings.jpg';
 
 export const scrapbookData = {
   // Informasi Utama & Header
@@ -108,7 +109,7 @@ export const scrapbookData = {
     fullName: "Lingga Dwi Al Farizi",
     nickname: "The Birthday Star ✨",
     birthDate: "03 Desember 2004",
-    photoUrl: ismurfImg,
+    photoUrl: lingsImg,
     bio: "Mahasiswa sistem informasi ora sepele, London is Blue, cinta chelsea tapi juga cinta aku YAHAHAHAHHA",
     favorites: [
       { label: "Hobi", value: "Tengil, catur, gunung, chelsea" },
