@@ -20,6 +20,7 @@ export default function LoveTab() {
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [customNote, setCustomNote] = useState('');
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'claimed' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
 
   // Pilih salah satu menu makanan
   const selectMeal = (label) => {
@@ -48,6 +49,7 @@ export default function LoveTab() {
     }
 
     setStatus('sending');
+    setErrorMessage('');
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/tahtakarismaa@gmail.com', {
@@ -58,6 +60,8 @@ export default function LoveTab() {
         },
         body: JSON.stringify({
           _subject: `🎂 Birthday Meal Voucher Claimed by ${profile.fullName}!`,
+          _captcha: 'false',
+          _template: 'table',
           Nama: profile.fullName,
           Menu_Yang_Dipilih: selectedMeal,
           Waktu_Yang_Dipilih: selectedTimes.join(', '),
@@ -65,13 +69,19 @@ export default function LoveTab() {
         }),
       });
 
-      if (response.ok) {
+      const data = await response.json();
+
+      if (response.ok && data.success !== 'false') {
         setStatus('claimed');
       } else {
+        setErrorMessage(
+          data.message || 'Cek email tahtakarismaa@gmail.com untuk klik tombol Activate Form!'
+        );
         setStatus('error');
       }
     } catch (error) {
-      console.error(error);
+      console.error('Network Error:', error);
+      setErrorMessage('Gagal terhubung ke server. Periksa koneksi internet lalu coba lagi.');
       setStatus('error');
     }
   };
@@ -259,8 +269,8 @@ export default function LoveTab() {
           )}
 
           {status === 'error' && (
-            <p className="text-[11px] text-red-700 text-center">
-              Gagal mengirim voucher. Pastikan koneksi internet aktif lalu coba klik lagi.
+            <p className="text-[11px] text-red-700 text-center bg-red-50 border border-red-200 rounded-md p-2">
+              {errorMessage}
             </p>
           )}
         </form>
