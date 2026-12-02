@@ -14,21 +14,17 @@ import { scrapbookData } from '../data/scrapbookData';
 export default function LoveTab() {
   const { profile, mealOptions, timeOptions } = scrapbookData;
 
-  // Single-select untuk menu makanan (string)
   const [selectedMeal, setSelectedMeal] = useState('');
-  // Multi-select untuk waktu jalan (array)
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [customNote, setCustomNote] = useState('');
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'claimed' | 'error'
+  const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Pilih salah satu menu makanan
   const selectMeal = (label) => {
     if (status === 'claimed') return;
     setSelectedMeal(label);
   };
 
-  // Toggle centang pilihan waktu (bisa pilih satu atau lebih)
   const toggleTime = (label) => {
     if (status === 'claimed') return;
     setSelectedTimes((prev) =>
@@ -36,7 +32,7 @@ export default function LoveTab() {
     );
   };
 
-  // Kirim hasil pilihan voucher langsung ke tahtakarismaa@gmail.com
+  // Kirim voucher via Web3Forms API (stabil di Vercel)
   const handleClaimVoucher = async (e) => {
     e.preventDefault();
     if (!selectedMeal) {
@@ -52,16 +48,16 @@ export default function LoveTab() {
     setErrorMessage('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/tahtakarismaa@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `🎂 Birthday Meal Voucher Claimed by ${profile.fullName}!`,
-          _captcha: 'false',
-          _template: 'table',
+          access_key: '79bd5c09-1b29-4b8c-b415-214b800eec2e', // <-- Ganti dengan Access Key dari web3forms.com
+          subject: `🎂 Birthday Meal Voucher Claimed by ${profile.fullName}!`,
+          from_name: 'Birthday Scrapbook App',
           Nama: profile.fullName,
           Menu_Yang_Dipilih: selectedMeal,
           Waktu_Yang_Dipilih: selectedTimes.join(', '),
@@ -71,12 +67,10 @@ export default function LoveTab() {
 
       const data = await response.json();
 
-      if (response.ok && data.success !== 'false') {
+      if (data.success) {
         setStatus('claimed');
       } else {
-        setErrorMessage(
-          data.message || 'Cek email tahtakarismaa@gmail.com untuk klik tombol Activate Form!'
-        );
+        setErrorMessage(data.message || 'Gagal mengirim voucher. Cek kembali Access Key.');
         setStatus('error');
       }
     } catch (error) {
@@ -88,15 +82,13 @@ export default function LoveTab() {
 
   return (
     <div className="flex flex-col w-full space-y-6 pb-8">
-      {/* 1. KARTU PROFIL SCRAPBOOK (Nuansa Kraft Brown) */}
+      {/* 1. KARTU PROFIL SCRAPBOOK */}
       <section className="relative rounded-xl bg-kraft/45 border border-kraft p-4 pt-5 shadow-sm">
-        {/* Ornamen Paperclip di Atas */}
         <div className="absolute -top-3 right-5 text-espresso/70 rotate-12">
           <Paperclip className="w-6 h-6" />
         </div>
 
         <div className="flex items-center gap-4">
-          {/* Bingkai Foto Profil */}
           <div className="relative shrink-0 w-24 h-28 rounded-md bg-[#FBF9F5] p-1.5 pb-3 border border-kraft shadow-xs -rotate-2">
             <img
               src={profile.photoUrl}
@@ -105,7 +97,6 @@ export default function LoveTab() {
             />
           </div>
 
-          {/* Info Biodata Singkat */}
           <div className="flex flex-col min-w-0">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-dusty-blue">
               <Sparkles className="w-3 h-3" />
@@ -123,7 +114,6 @@ export default function LoveTab() {
           </div>
         </div>
 
-        {/* Daftar Hal Favorit */}
         <div className="mt-4 pt-3 border-t border-dashed border-espresso/20 grid grid-cols-1 gap-1.5">
           {profile.favorites.map((fav, idx) => (
             <div
@@ -137,12 +127,10 @@ export default function LoveTab() {
         </div>
       </section>
 
-      {/* 2. TIKET VOUCHER MAKAN INTERAKTIF (Nuansa Powder Blue & Cream) */}
+      {/* 2. TIKET VOUCHER MAKAN INTERAKTIF */}
       <section className="relative rounded-xl bg-[#FBF9F5] border-2 border-dashed border-dusty-blue/60 p-4 shadow-sm overflow-hidden">
-        {/* Washi Tape Sudut */}
         <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-4 bg-powder-blue/85 rounded-xs pointer-events-none" />
 
-        {/* Header Tiket */}
         <div className="flex items-center justify-between border-b border-dashed border-kraft pb-3 mt-1">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg bg-powder-blue/40 border border-dusty-blue/30 flex items-center justify-center text-dusty-blue">
@@ -163,9 +151,8 @@ export default function LoveTab() {
           </span>
         </div>
 
-        {/* Form Pilihan Voucher */}
         <form onSubmit={handleClaimVoucher} className="mt-4 space-y-4">
-          {/* 1. Pilihan Menu (Single Select / Radio) */}
+          {/* 1. Pilihan Menu */}
           <div className="space-y-2">
             <label className="block text-xs font-bold text-espresso uppercase tracking-wider">
               Pilih Menu (Pilih salah satu):
@@ -197,7 +184,7 @@ export default function LoveTab() {
             </div>
           </div>
 
-          {/* 2. Pilihan Waktu (Multi Select / Checkbox) */}
+          {/* 2. Pilihan Waktu */}
           <div className="space-y-2">
             <label className="block text-xs font-bold text-espresso uppercase tracking-wider">
               Waktu (Bisa pilih salah satu atau lebih):
@@ -229,7 +216,7 @@ export default function LoveTab() {
             </div>
           </div>
 
-          {/* 3. Input Catatan / Request Tempat */}
+          {/* 3. Catatan */}
           <div>
             <label className="block text-xs font-bold text-espresso uppercase tracking-wider mb-1">
               Request Tempat / Catatan Khusus:
@@ -244,7 +231,6 @@ export default function LoveTab() {
             />
           </div>
 
-          {/* Tombol Submit / Status Terklaim */}
           {status === 'claimed' ? (
             <div className="p-3.5 rounded-lg bg-dusty-blue text-parchment text-center space-y-1 shadow-xs">
               <div className="flex items-center justify-center gap-1.5 font-bold text-sm">
