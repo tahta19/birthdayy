@@ -122,8 +122,6 @@ export const scrapbookData = {
     { id: "butterhub", label: "Butter Hub - Main Course and Drink" },
     { id: "coopers", label: "Coopers - Main Course and Drink" },
     { id: "western", label: "Bakmi Kembali Dyaya - Main Course and Drink" },
-    { id: "cafe", label: "Cafe Hopping & Dessert Manis 🍰" },
-    { id: "streetfood", label: "Jajanan Favorit / Makan Malam Bebas Pilih 🍜" },
   ],
 
   // Pilihan Waktu Jalan (Bisa pilih salah satu atau lebih)
